@@ -464,6 +464,17 @@
   "desk_extra": [
     89003115
   ],
+  "own_items": [
+    {
+      "id": 84135557,
+      "title": "SAMSUNG | 55\" Class The Frame QLED 4K",
+      "image": "https://images.samsung.com/is/image/samsung/p6pim/us/qn55ls03fafxza/gallery/us-the-frame-ls03f-qn55ls03fafxza-549293635?$1300_1038_PNG$",
+      "link": "https://www.samsung.com/us/lifestyle-tvs/the-frame/55-inch-the-frame-qled-4k-tv-ls03fa-sku-qn55ls03fafxza/",
+      "domain": "samsung.com",
+      "space": "What's in my living room",
+      "after": 84135543
+    }
+  ],
   "crops": {
     "p88917134": [
       0,
@@ -487,7 +498,8 @@
     "hide_reels": "Reels Instagram's API no longer returns (archived or deleted), Nov 25 2026. The server only spots this for posts under 4 weeks old.",
     "spaces": "Nov 25 2026, Maisy: organise by space ('whats in my workshop', 'whats in my kitchen') instead of one page per post. Each space = ShopMy lists (items shown once, our pieces first) + a photo in tools/bio/photos.",
     "space_photos": "Nov 25 2026: living room DSCF1476 (11.24), kitchen from the 'cozy café' reel DRhmV5HDnLT, workshop DSCF1427 (11.20), desk DSCF1157 (fall shoot).",
-    "link_fixes": "Nov 25 2026, fixed in ShopMy: Wonder Oven and rice cooker now link to Our Place US; Sunset glasses and The Frame TV hidden there (discontinued / unavailable)."
+    "link_fixes": "Nov 25 2026, fixed in ShopMy: Wonder Oven and rice cooker now link to Our Place US; Sunset glasses and The Frame TV hidden there (discontinued / unavailable). Nov 28 2026, Maisy: the TV was missing from the page. It stays hidden in ShopMy (the Bloomingdale's 2024 model is gone) and shows here from own_items, linking to Samsung's own 55\" Frame page.",
+    "own_items": "Things the page shows that ShopMy has no working link for. Same fields as a ShopMy item, plus 'space' (the section's title) and 'after' (the item id it follows; left out = last). No commission on these: the link goes straight to the shop."
   },
   "reel_pages": {
     "_about": "What's in each reel on the profile (Nov 25 2026). 'list' = the ShopMy collection whose items show, 'lead' = item ids shown first (from the reel's DM cards or what the reel is about). A reel not listed here opens on Instagram.",

@@ -623,6 +623,10 @@ def build_spaces(shop):
         pins = [every_pin[i] for i in sp.get('lead', []) if i in every_pin]
         for cid in sp['lists']:
             pins += shop.get(str(cid), {}).get('pins', [])
+        for own in CFG.get('own_items', []):  # things ShopMy can't hold (its shop has no working link for them)
+            if own.get('space') == sp['title'] and own['id'] not in {p['id'] for p in pins}:
+                at = next((n + 1 for n, p in enumerate(pins) if p['id'] == own.get('after')), len(pins))
+                pins.insert(at, own)
         if not pins:
             problems.append(f"{sp['title']}: none of its ShopMy lists could be read, so it's left off.")
             continue
