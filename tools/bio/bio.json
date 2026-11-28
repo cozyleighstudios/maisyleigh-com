@@ -155,6 +155,21 @@
       "brand": "Owiu Goods"
     },
     {
+      "match": "matcha bowl",
+      "label": "Matcha bowl",
+      "brand": "Owiu Goods"
+    },
+    {
+      "match": "slow mornings stool",
+      "label": "Counter stools",
+      "brand": "Sundays"
+    },
+    {
+      "match": "plane dining chair",
+      "label": "Dining chairs",
+      "brand": "Sundays"
+    },
+    {
       "match": "glass tumblers",
       "label": "Glass tumblers",
       "brand": "Hasami Porcelain"
@@ -499,6 +514,7 @@
     "spaces": "Nov 25 2026, Maisy: organise by space ('whats in my workshop', 'whats in my kitchen') instead of one page per post. Each space = ShopMy lists (items shown once, our pieces first) + a photo in tools/bio/photos.",
     "space_photos": "Nov 25 2026: living room DSCF1476 (11.24), kitchen from the 'cozy café' reel DRhmV5HDnLT, workshop DSCF1427 (11.20), desk DSCF1157 (fall shoot).",
     "link_fixes": "Nov 25 2026, fixed in ShopMy: Wonder Oven and rice cooker now link to Our Place US; Sunset glasses and The Frame TV hidden there (discontinued / unavailable). Nov 28 2026, Maisy: the TV was missing from the page. It stays hidden in ShopMy (the Bloomingdale's 2024 model is gone) and shows here from own_items, linking to Samsung's own 55\" Frame page.",
+    "more": "A space's 'more' = item ids shown after its lists, for things Maisy keeps in another ShopMy list. They keep their ShopMy commission links.",
     "own_items": "Things the page shows that ShopMy has no working link for. Same fields as a ShopMy item, plus 'space' (the section's title) and 'after' (the item id it follows; left out = last). No commission on these: the link goes straight to the shop."
   },
   "reel_pages": {
@@ -592,7 +608,12 @@
       "alt": "Maisy on the rust corduroy sofa with her dog, the lantern and kitchen behind",
       "lists": [
         7419901
-      ]
+      ],
+      "more": [
+        53085432,
+        53085601
+      ],
+      "note": "Nov 28 2026, Maisy: add the sideboard so the bamboo screen isn't cut by the rows of three; the shelf bench makes nine. Both live in the Slow Living list."
     },
     {
       "title": "What's in my kitchen",
@@ -601,7 +622,12 @@
       "lists": [
         5447476,
         7822715
-      ]
+      ],
+      "more": [
+        53209344,
+        53209400
+      ],
+      "note": "Nov 28 2026, Maisy: add the Sundays counter stools (in the photo) and dining chairs from the Slow Living list; twelve things, so the matcha bowl is no longer cut."
     },
     {
       "title": "What's in my workshop",
