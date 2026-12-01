@@ -156,6 +156,21 @@
   ],
   "names": [
     {
+      "match": "sonos beam",
+      "label": "Soundbar",
+      "brand": "Sonos Beam"
+    },
+    {
+      "match": "sub mini",
+      "label": "Subwoofer",
+      "brand": "Sonos Sub Mini"
+    },
+    {
+      "match": "airpods pro",
+      "label": "Earbuds",
+      "brand": "AirPods Pro 3"
+    },
+    {
       "match": "luna ultra",
       "label": "Camera",
       "brand": "Insta360 Luna Ultra"
@@ -520,6 +535,24 @@
       "space": "What's in my living room",
       "after": 84135543,
       "_link": "Dec 1 2026: Maisy's Best Buy creator link (Impact) to the same 55\" Frame, QN55LS03FA. It was Samsung's own page, which earned nothing."
+    },
+    {
+      "id": 990000002,
+      "title": "Sonos Beam (Gen 2) soundbar, white",
+      "image": "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/12755/12755178_sd.jpg",
+      "link": "https://bestbuycreators.7tiv.net/VOM5ya",
+      "domain": "bestbuycreators.7tiv.net",
+      "space": "What's in my living room",
+      "after": 84135557
+    },
+    {
+      "id": 990000003,
+      "title": "Sonos Sub Mini, white",
+      "image": "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6520/6520133_sd.jpg",
+      "link": "https://bestbuycreators.7tiv.net/ZVMAdQ",
+      "domain": "bestbuycreators.7tiv.net",
+      "space": "What's in my living room",
+      "after": 990000002
     }
   ],
   "crops": {
@@ -630,9 +663,9 @@
         94180582,
         94180413,
         94184788,
-        94180773
+        94185160
       ],
-      "note": "Fall shoot DSCF1157 (Oct 2026), the desk between two windows. Items: what's in the photo, then the chair, mug and lamp, then speakers, keyboard and headphones (Nov 25 2026)."
+      "note": "Fall shoot DSCF1157 (Oct 2026), the desk between two windows. Items: what's in the photo, then the chair, mug and lamp, then speakers, keyboard and headphones (Nov 25 2026). Dec 1 2026: AirPods Pro 3 (on the puck in the photo) in place of the Sony headphones, which aren't in it."
     },
     {
       "title": "What's in my living room",
@@ -643,9 +676,10 @@
       ],
       "more": [
         53085432,
-        53085601
+        53085601,
+        94181507
       ],
-      "note": "Nov 28 2026, Maisy: add the sideboard so the bamboo screen isn't cut by the rows of three; the shelf bench makes nine. Both live in the Slow Living list."
+      "note": "Nov 28 2026, Maisy: add the sideboard so the bamboo screen isn't cut by the rows of three; the shelf bench makes nine. Both live in the Slow Living list. Dec 1 2026: the Sonos Beam and Sub Mini (own_items, Best Buy creator links) and the Zen Tray on the sideboard, all in the photo: twelve."
     },
     {
       "title": "What's in my kitchen",
