@@ -664,8 +664,9 @@ def build_spaces(shop):
             print('NOTE:', problems_note)
             items = items[:len(items) - extra]
         photo = own_photo(sp['photo']) if sp.get('photo') else None
+        cols = 'g2' if len(items) == 2 else 'g3'  # two things sit two across, never a gap in a row of three
         pic = f'<img class="space" src="{photo}" width="1500" height="1000" alt="{e(sp.get("alt", sp["title"]))}" loading="lazy">' if photo else ''
-        sections.append(f'<section class="sec" id="{slug}"><div class="wrap"><div class="sec-hd"><h2>{e(sp["title"])}</h2><span>{len(items)} things</span></div>{pic}{grid(items)}</div></section>')
+        sections.append(f'<section class="sec" id="{slug}"><div class="wrap"><div class="sec-hd"><h2>{e(sp["title"])}</h2><span>{len(items)} things</span></div>{pic}{grid(items, cols)}</div></section>')
     if not sections:
         sys.exit('No space could be built. Nothing was written.')
     rows = live_codes()
