@@ -171,7 +171,11 @@ def short(text, n=24):
 
 def pill(code):
     """The code in the photo's top corner, so every row keeps the same height (Maisy, Nov 25 2026). Read out as "Code …"."""
-    return f'<i aria-label="Code {e(code)}">{e(code)}</i>' if code else ''
+    if not code:
+        return ''
+    until = next((r['code_until'] for r in CFG['names'] if r.get('code') == code and r.get('code_until')), '')
+    gate = f' data-code-until="{until}"' if until else ''
+    return f'<i aria-label="Code {e(code)}"{gate}>{e(code)}</i>'
 
 
 def name_of(pin):
@@ -225,10 +229,16 @@ def offer_of(c):
 
 def code_row(c):
     """A code copies on tap; a sale with no code (Black Friday, Nov 26 2026) opens the shop through Maisy's own link."""
-    text = f'<span><b>{e(c["name"])}</b><small>{e(offer_of(c))}</small></span>'
+    offer = offer_of(c)
+    if offer == c.get('sale'):  # the sale line turns back into the usual offer in the browser after its day (DATE_JS)
+        small = f'<small data-sale-until="{c["sale_until"]}" data-usual="{e(c["offer"])}">{e(offer)}</small>'
+    else:
+        small = f'<small>{e(offer)}</small>'
+    text = f'<span><b>{e(c["name"])}</b>{small}</span>'
+    gate = f' data-until="{c["until"]}"' if c.get('until') else ''
     if c.get('code'):
-        return f'<button class="code" type="button" data-code="{e(c["code"])}">{text}<em>{e(c["code"])}</em></button>'
-    return f'<a class="code" href="{e(c["link"])}" rel="noopener">{text}<em>Shop</em></a>'
+        return f'<button class="code" type="button" data-code="{e(c["code"])}"{gate}>{text}<em>{e(c["code"])}</em></button>'
+    return f'<a class="code" href="{e(c["link"])}" rel="noopener"{gate}>{text}<em>Shop</em></a>'
 
 
 def today_ny():
@@ -335,6 +345,15 @@ DM_JS = '''<script>(function(){try{var p=new URLSearchParams(location.search),c=
 if(p.get('utm_medium')!=='dm'||!c)return;c=c.slice(0,80);
 document.querySelectorAll('a[href*="cozyleigh.studio"]').forEach(function(a){try{var u=new URL(a.href);
 if(!/(^|\\.)cozyleigh\\.studio$/.test(u.hostname))return;u.searchParams.set('utm_campaign',c);a.href=u.toString()}catch(e){}})}catch(e){}})();</script>'''
+# Dated rows end at midnight New York in the browser too (Dec 1 2026): GitHub runs the "3:30am" rebuild anywhere
+# from 1pm to 5pm, so ended sales stayed up most of the next day. The build still drops them; this covers the gap.
+DATE_JS = '''<script>(function(){try{var t=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York'}).format(new Date());
+if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(t))return;
+document.querySelectorAll('[data-until]').forEach(function(el){if(el.dataset.until<t)(el.closest('li')||el).hidden=true});
+document.querySelectorAll('[data-code-until]').forEach(function(el){if(el.dataset.codeUntil<t)el.hidden=true});
+document.querySelectorAll('[data-sale-until]').forEach(function(el){if(el.dataset.saleUntil<t)el.textContent=el.dataset.usual});
+var done=false;document.querySelectorAll('.studio-now[data-show-from]').forEach(function(el){var on=!done&&el.dataset.showFrom<=t&&t<=el.dataset.showUntil;el.hidden=!on;done=done||on});
+}catch(e){}})();</script>'''
 DISCLOSE = 'Some links earn me a small commission, at no cost to you.'
 
 
@@ -573,8 +592,9 @@ def studio_now():
     New York ("from"/"until", YYYY-MM-DD, both days included), in the codes' row style; nothing when none is live.
     An optional "image" (with "focus" as a CSS object-position and "alt") puts a photo on top, the whole card one link."""
     today = today_ny()
+    out, shown = [], False
     for r in CFG.get('studio_now', []):
-        if r.get('from', '0000') <= today <= r.get('until', '9999'):
+        if r.get('until', '9999') >= today:
             slug = r.get('key') or slugify(r['name'])
             u = urllib.parse.urlparse(r['link'])
             q = [(k, v) for k, v in urllib.parse.parse_qsl(u.query) if not k.startswith('utm_')]
@@ -585,9 +605,12 @@ def studio_now():
                 pic, _ = picture(r['image'], 'now-' + slug, size=1200)
             img = (f'<img src="{pic}" width="1200" height="675" alt="{e(r.get("alt", r["name"]))}" loading="lazy"'
                    + (f' style="object-position:{e(r["focus"])}"' if r.get('focus') else '') + '>') if pic else ''
-            return (f'<ul class="codes studio-now{" has-pic" if pic else ""}"><li><a class="code" href="{e(link)}" rel="noopener">{img}<span><b>{e(r["name"])}</b>'
-                    f'<small>{e(r["line"])}</small></span><em>Shop</em></a></li></ul>')
-    return ''
+            live = not shown and r.get('from', '0000') <= today
+            shown = shown or live
+            gate = f' data-show-from="{r.get("from", "0000")}" data-show-until="{r.get("until", "9999")}"' + ('' if live else ' hidden')
+            out.append(f'<ul class="codes studio-now{" has-pic" if pic else ""}"{gate}><li><a class="code" href="{e(link)}" rel="noopener">{img}<span><b>{e(r["name"])}</b>'
+                       f'<small>{e(r["line"])}</small></span><em>Shop</em></a></li></ul>')
+    return ''.join(out)
 
 
 def nice_day(day):
@@ -654,7 +677,7 @@ def build_spaces(shop):
     body += watch_section(video, letter)
     for old in glob.glob(os.path.join(OUT, '*.html')):
         os.remove(old)  # the per-post pages are gone; one page now
-    open(os.path.join(OUT, 'index.html'), 'w').write(HEAD % ('Links', 'Everything on my desk and around my home, with links.', shop_button(PROFILE.replace(SOCIALS, soc_counts(counts))).replace('%STUDIO_NOW%', studio_now())) + body + FOOT % (COPY_JS + TAP_JS + DM_JS))
+    open(os.path.join(OUT, 'index.html'), 'w').write(HEAD % ('Links', 'Everything on my desk and around my home, with links.', shop_button(PROFILE.replace(SOCIALS, soc_counts(counts))).replace('%STUDIO_NOW%', studio_now())) + body + FOOT % (DATE_JS + COPY_JS + TAP_JS + DM_JS))
     print(f"Wrote the bio page to {OUT}: {len(sections)} spaces.")
     for p in problems:
         print('PROBLEM:', p)
@@ -778,7 +801,7 @@ def main():
     pages['index'] = ('Links', body)
 
     for slug, (title, body) in pages.items():
-        open(os.path.join(OUT, slug + '.html'), 'w').write(HEAD % (e(title), 'Everything on my desk and in my videos, with links.', PROFILE if slug == 'index' else BAR) + body + FOOT % (COPY_JS if slug == 'index' else ''))
+        open(os.path.join(OUT, slug + '.html'), 'w').write(HEAD % (e(title), 'Everything on my desk and in my videos, with links.', PROFILE if slug == 'index' else BAR) + body + FOOT % (DATE_JS + (COPY_JS if slug == 'index' else '')))
     print(f'Wrote {len(pages)} pages to {OUT}: {len(reels)} reels, {len(yts)} YouTube videos, {len(studio)} studio pieces, {len(rest)} other things, {len(rooms)} rooms.')
     for n in notes:
         print('NOTE:', n)

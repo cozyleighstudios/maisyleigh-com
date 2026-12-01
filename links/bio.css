@@ -100,3 +100,4 @@ a.code em::after{content:"\2197";margin-left:5px}  /* a sale with no code opens 
   .profile{padding-top:32px}
   .sec{padding:36px 0 40px}
 }
+[hidden]{display:none!important}  /* dated rows switched off in the browser (DATE_JS) */

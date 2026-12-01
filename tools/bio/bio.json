@@ -81,13 +81,34 @@
     }
   ],
   "studio_now": [
-    {"key": "archive-sale", "name": "The Archive Sale at Cozyleigh", "line": "Up to 20% off \u00b7 ends Sunday, Nov 30", "link": "https://cozyleigh.studio/pages/imperfectly-perfect", "until": "2026-11-30",
-     "image": "https://cozyleigh.studio/cdn/shop/t/24/assets/cl-hero-nov26-archive-shoot-2200.jpg", "alt": "A hand reaching into the Fa tray beside a terracotta charger stand on a walnut tray, on a festive table"},
-    {"key": "gift-guide", "name": "The Cozyleigh gift guide", "line": "Add a little zen to their desk \u00b7 gifts under $40", "link": "https://cozyleigh.studio/pages/gifts", "from": "2026-12-01", "until": "2026-12-20",
-     "image": "https://cozyleigh.studio/cdn/shop/files/cozyleigh-fall26-edit-burgundy-stand-zen-tray-cosmos.jpg?width=1600", "focus": "50% 52%", "alt": "A burgundy charger stand and a yellow puck on a walnut tray, with pink cosmos"}
+    {
+      "key": "archive-sale",
+      "name": "The Archive Sale at Cozyleigh",
+      "line": "Up to 20% off · ends Sunday, Nov 30",
+      "link": "https://cozyleigh.studio/pages/imperfectly-perfect",
+      "until": "2026-11-30",
+      "image": "https://cozyleigh.studio/cdn/shop/t/24/assets/cl-hero-nov26-archive-shoot-2200.jpg",
+      "alt": "A hand reaching into the Fa tray beside a terracotta charger stand on a walnut tray, on a festive table"
+    },
+    {
+      "key": "gift-guide",
+      "name": "The Cozyleigh gift guide",
+      "line": "Add a little zen to their desk · gifts under $40",
+      "link": "https://cozyleigh.studio/pages/gifts",
+      "from": "2026-12-01",
+      "until": "2026-12-20",
+      "image": "https://cozyleigh.studio/cdn/shop/files/cozyleigh-fall26-edit-burgundy-stand-zen-tray-cosmos.jpg?width=1600",
+      "focus": "50% 52%",
+      "alt": "A burgundy charger stand and a yellow puck on a walnut tray, with pink cosmos"
+    }
   ],
   "reads": [
-    {"name": "Meet Maisy Leigh", "line": "My interview with CanvasRebel", "link": "https://canvasrebel.com/meet-maisy-leigh/", "pill": "Read"}
+    {
+      "name": "Meet Maisy Leigh",
+      "line": "My interview with CanvasRebel",
+      "link": "https://canvasrebel.com/meet-maisy-leigh/",
+      "pill": "Read"
+    }
   ],
   "codes": [
     {
@@ -310,7 +331,7 @@
     {
       "match": "pro display",
       "label": "Monitor",
-      "brand": "Apple Studio Display"
+      "brand": "Apple Pro Display XDR"
     },
     {
       "match": "play75",
@@ -488,6 +509,15 @@
       "domain": "samsung.com",
       "space": "What's in my living room",
       "after": 84135543
+    },
+    {
+      "id": 990000001,
+      "title": "Slow Mornings Stool, Counter, Black/Black Metal",
+      "image": "https://cdn.shopify.com/s/files/1/0054/6596/4615/files/CHA-EW-009-065_Slow_20Morning_Variant_Lifestyle_Thumbnail.jpg?v=1780934283",
+      "link": "https://www.sundays-company.com/products/slow-mornings-counter-stool-black",
+      "domain": "sundays-company.com",
+      "space": "What's in my kitchen",
+      "after": 60213576
     }
   ],
   "crops": {
@@ -637,5 +667,9 @@
         7816075
       ]
     }
-  ]
+  ],
+  "hide_links": [
+    "slow-mornings-counter-stool-natural"
+  ],
+  "_hide_links": "Dec 1 2026: Sundays no longer sells the Natural/Black Metal Slow Mornings counter stool (the ShopMy pin lands on their homepage). The stools are in the kitchen photo, so own_items shows the same stool in the finish Sundays still sells, without commission, until the ShopMy pin is pointed at a live stool."
 }
