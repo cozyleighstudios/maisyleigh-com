@@ -156,6 +156,16 @@
   ],
   "names": [
     {
+      "match": "luna ultra",
+      "label": "Camera",
+      "brand": "Insta360 Luna Ultra"
+    },
+    {
+      "match": "x-h2s",
+      "label": "Camera",
+      "brand": "Fujifilm X-H2S"
+    },
+    {
       "match": "latte cup",
       "label": "Latte cup",
       "brand": "Owiu Goods"
@@ -658,6 +668,13 @@
       "lists": [
         7816075
       ]
+    },
+    {
+      "title": "What I film with",
+      "lists": [
+        7816020
+      ],
+      "note": "Dec 1 2026, Maisy: add my cameras. ShopMy's Filming Gear list (Best Buy creator links). Two things sit two across (g2)."
     }
   ],
   "_hide_links": "Dec 1 2026: the ShopMy stool pin (53209344) now points at the Black/Black Metal Slow Mornings stool Sundays still sells, so it earns again; the own_items stand-in is gone."
