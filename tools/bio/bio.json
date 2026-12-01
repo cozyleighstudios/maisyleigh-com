@@ -156,6 +156,12 @@
   ],
   "names": [
     {
+      "match": "rocco",
+      "label": "Mini fridge",
+      "brand": "Rocco",
+      "photo": "rocco"
+    },
+    {
       "match": "playstation 5",
       "label": "Console",
       "brand": "PlayStation 5"
@@ -443,7 +449,8 @@
     {
       "match": "rocco",
       "label": "Drinks fridge",
-      "brand": "Rocco"
+      "brand": "Rocco",
+      "photo": "rocco"
     },
     {
       "match": "x-h2s",
@@ -702,11 +709,11 @@
         94180314,
         94182160,
         94180582,
-        94180413,
+        88916109,
         94184788,
         94185160
       ],
-      "note": "Fall shoot DSCF1157 (Oct 2026), the desk between two windows. Items: what's in the photo, then the chair, mug and lamp, then speakers, keyboard and headphones (Nov 25 2026). Dec 1 2026: AirPods Pro 3 (on the puck in the photo) in place of the Sony headphones, which aren't in it."
+      "note": "Fall shoot DSCF1157 (Oct 2026), the desk between two windows. Items: what's in the photo, then the chair, mug and lamp, then speakers, keyboard and headphones (Nov 25 2026). Dec 1 2026: AirPods Pro 3 (on the puck in the photo) in place of the Sony headphones, which aren't in it. Dec 1 2026, Maisy: add Rocco (her old liinks.co page: \"my new home office mini fridge\"; Impact pays 10%). It takes the Kanto speakers' spot (not in the photo, fewer taps), so the desk stays 15."
     },
     {
       "title": "What's in my living room",
