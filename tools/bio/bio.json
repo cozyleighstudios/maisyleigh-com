@@ -156,6 +156,21 @@
   ],
   "names": [
     {
+      "match": "playstation 5",
+      "label": "Console",
+      "brand": "PlayStation 5"
+    },
+    {
+      "match": "switch 2 system",
+      "label": "Console",
+      "brand": "Nintendo Switch 2"
+    },
+    {
+      "match": "switch travel pouch",
+      "label": "Switch case",
+      "brand": "Stickie Tech, cocoa"
+    },
+    {
       "match": "sonos beam",
       "label": "Soundbar",
       "brand": "Sonos Beam"
@@ -553,6 +568,32 @@
       "domain": "bestbuycreators.7tiv.net",
       "space": "What's in my living room",
       "after": 990000002
+    },
+    {
+      "id": 990000004,
+      "title": "PlayStation 5 Slim Console, 1TB",
+      "image": "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6646/6646419_sd.jpg",
+      "link": "https://bestbuycreators.7tiv.net/qWajgy",
+      "domain": "bestbuycreators.7tiv.net",
+      "space": "What I play on"
+    },
+    {
+      "id": 990000005,
+      "title": "Nintendo Switch 2 System",
+      "image": "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6614/6614313_sd.jpg",
+      "link": "https://bestbuycreators.7tiv.net/9V7Yey",
+      "domain": "bestbuycreators.7tiv.net",
+      "space": "What I play on",
+      "after": 990000004
+    },
+    {
+      "id": 990000006,
+      "title": "Cocoa Switch Travel Pouch (Switch 2 size)",
+      "image": "https://cdn.shopify.com/s/files/1/0266/5542/4708/products/DSCF7374.jpg?v=1647666194",
+      "link": "https://go.shopmy.us/p-89001790",
+      "domain": "stickietech.com",
+      "space": "What I play on",
+      "after": 990000005
     }
   ],
   "crops": {
@@ -709,6 +750,12 @@
         7816020
       ],
       "note": "Dec 1 2026, Maisy: add my cameras. ShopMy's Filming Gear list (Best Buy creator links). Two things sit two across (g2)."
+    },
+    {
+      "title": "What I play on",
+      "lists": [],
+      "more": [],
+      "note": "Dec 1 2026, Maisy: add PlayStation and Switch 2. The consoles are own_items (Best Buy creator links, Impact qWajgy, 9V7Yey); the Cocoa travel pouch (Switch 2 size) is her ShopMy pin from the gaming desk video, kept as an own item through its ShopMy link so it sits after the consoles. Three, one full row."
     }
   ],
   "_hide_links": "Dec 1 2026: the ShopMy stool pin (53209344) now points at the Black/Black Metal Slow Mornings stool Sundays still sells, so it earns again; the own_items stand-in is gone."
