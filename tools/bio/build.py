@@ -204,6 +204,9 @@ def link_of(pin, slug):
     if 'cozyleigh.studio' in link:
         u = urllib.parse.urlsplit(link)
         q = [(k, v) for k, v in urllib.parse.parse_qsl(u.query) if not k.startswith('utm_')]
+        variant = CFG.get('link_variants', {}).get(str(pin.get('id')))  # open on the colour in the latest desk reel
+        if variant:
+            q = [(k, v) for k, v in q if k != 'variant'] + [('variant', variant)]
         q += [('utm_source', 'maisyleigh.com'), ('utm_medium', 'bio'), ('utm_campaign', slug), ('utm_content', slug)]
         return urllib.parse.urlunsplit((u.scheme, u.netloc, u.path, urllib.parse.urlencode(q), u.fragment))
     if pin.get('earns') or pin.get('click_token') or '<custom_id>' in aff or 'shopmy.us' in aff:

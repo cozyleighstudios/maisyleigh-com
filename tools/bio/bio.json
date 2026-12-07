@@ -97,10 +97,10 @@
       "alt": "The Winter Edition: a Cranberry charger stand, the four Persimmon Pod Ornaments, a stack of Fa Trinket Trays and a Powder Blue charger stand, among winterberry",
       "photo": "winter-edition",
       "_photo": "Dec 7 2026, Maisy: an aesthetic collage with our Winter Edition. Four shots from the Dec 5 winter shoot (Shopify Files cozyleigh-winter26-*), made into one 16:9 picture, no words on it.",
-      "line": "Winter Edition opens tonight at 8PM ET",
+      "line": "Winter Edition · out tonight at 8PM ET",
       "from": "2026-12-01",
       "until": "2026-12-07",
-      "_line": "Dec 7 2026, Maisy: the line matches the Winter Edition collage (was 'gifts under $40', but the stands in it may cost more). Opening time and the Dec 15 order-by date from the Dec 6 Winter Edition post. Three rows so the words follow the date. Kept under about 47 characters so the Shop button stays beside the words on a phone."
+      "_line": "Dec 7 2026, Maisy: the line matches the Winter Edition collage (was 'gifts under $40', but the stands in it may cost more). Opening time and the Dec 15 order-by date from the Dec 6 Winter Edition post. Three rows so the words follow the date. Kept under about 47 characters so the Shop button stays beside the words on a phone. Dec 7 2026: reworded so it stays true after 8PM too (the row only switches at midnight)."
     },
     {
       "key": "gift-guide",
@@ -178,6 +178,13 @@
     }
   ],
   "names": [
+    {
+      "match": "persimmon pod",
+      "label": "Ornament",
+      "brand": "Persimmon Pod Ornament",
+      "studio": true,
+      "photo": "ornament-cherry-red"
+    },
     {
       "match": "kyusu toki",
       "label": "Teapot",
@@ -299,14 +306,16 @@
       "label": "Charger stand",
       "brand": "Zen MagSafe Stand",
       "studio": true,
-      "photo": "charger-stand"
+      "photo": "charger-stand-cranberry",
+      "_photo_before": "charger-stand"
     },
     {
       "match": "charger puck",
       "label": "Charger puck",
       "brand": "Zen MagSafe Puck",
       "studio": true,
-      "photo": "charger-puck"
+      "photo": "charger-puck-powder-blue",
+      "_photo_before": "charger-puck"
     },
     {
       "match": "desk mat",
@@ -320,7 +329,8 @@
       "label": "Trinket tray",
       "brand": "Fa Stackable Tray",
       "studio": true,
-      "photo": "trinket-tray"
+      "photo": "trinket-tray-cranberry",
+      "_photo_before": "trinket-tray"
     },
     {
       "match": "zen tray",
@@ -682,6 +692,16 @@
       "space": "My tea set",
       "after": 990000010,
       "_link": "Dec 7 2026: the pouch she pours from in the reel (her May 2026 Qi order #34404). Refersion link, 20%."
+    },
+    {
+      "id": 990000101,
+      "title": "Persimmon Pod Ornament",
+      "image": "https://cdn.shopify.com/s/files/1/0660/6169/7240/files/cozyleigh-winter26-pod-red-held-tall.jpg?v=1796505135",
+      "link": "https://cozyleigh.studio/products/persimmon-pod-ornament?variant=53305543819480",
+      "domain": "cozyleigh.studio",
+      "space": "What's on my desk",
+      "after": 94181544,
+      "_link": "Dec 7 2026, Maisy: the Christmas desk reel (DgqntpGtHxC) shows the ornaments hanging off her wall shelf. Opens on Cherry Red. It takes the Zen Book Stand's spot (sold out in every size) so the desk stays 15."
     }
   ],
   "crops": {
@@ -786,7 +806,6 @@
         94181544,
         94180532,
         94183967,
-        63643041,
         94180314,
         94182160,
         94180582,
@@ -794,7 +813,7 @@
         94184788,
         94185160
       ],
-      "note": "Fall shoot DSCF1157 (Oct 2026), the desk between two windows. Items: what's in the photo, then the chair, mug and lamp, then speakers, keyboard and headphones (Nov 25 2026). Dec 1 2026: AirPods Pro 3 (on the puck in the photo) in place of the Sony headphones, which aren't in it. Dec 1 2026, Maisy: add Rocco (her old liinks.co page: \"my new home office mini fridge\"; Impact pays 10%). It takes the Kanto speakers' spot (not in the photo, fewer taps), so the desk stays 15."
+      "note": "Fall shoot DSCF1157 (Oct 2026), the desk between two windows. Items: what's in the photo, then the chair, mug and lamp, then speakers, keyboard and headphones (Nov 25 2026). Dec 1 2026: AirPods Pro 3 (on the puck in the photo) in place of the Sony headphones, which aren't in it. Dec 1 2026, Maisy: add Rocco (her old liinks.co page: \"my new home office mini fridge\"; Impact pays 10%). It takes the Kanto speakers' spot (not in the photo, fewer taps), so the desk stays 15. Dec 7 2026: the Persimmon Pod Ornament (own_items) in place of the Zen Book Stand, which is sold out in every size."
     },
     {
       "title": "My tea set",
@@ -861,5 +880,11 @@
       "note": "Dec 7 2026, Maisy: the Quince slouch sweater from the cozy night gaming reel. Quince pieces she wears in new content go here (Impact links)."
     }
   ],
-  "_hide_links": "Dec 1 2026: the ShopMy stool pin (53209344) now points at the Black/Black Metal Slow Mornings stool Sundays still sells, so it earns again; the own_items stand-in is gone."
+  "_hide_links": "Dec 1 2026: the ShopMy stool pin (53209344) now points at the Black/Black Metal Slow Mornings stool Sundays still sells, so it earns again; the own_items stand-in is gone.",
+  "link_variants": {
+    "_about": "Dec 7 2026, Maisy: our pieces open on the colour shown in the latest desk reel (the Winter Edition). Pin id -> Shopify variant id. The tiles show the same colours (tools/bio/photos/*-cranberry, *-powder-blue, ornament-cherry-red); '_photo_before' keeps the old photo to switch back.",
+    "94180881": "53303298326744",
+    "94181528": "53336352358616",
+    "94181544": "53303341121752"
+  }
 }
