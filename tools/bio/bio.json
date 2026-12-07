@@ -156,6 +156,16 @@
   ],
   "names": [
     {
+      "match": "kyusu toki",
+      "label": "Teapot",
+      "brand": "Jinsui, Tokoname"
+    },
+    {
+      "match": "sleep super blend",
+      "label": "Sleep tea",
+      "brand": "The Qi"
+    },
+    {
       "match": "switch 2 pro controller",
       "label": "Controller",
       "brand": "Switch 2 Pro Controller"
@@ -164,11 +174,6 @@
       "match": "slouchy blouson",
       "label": "Slouch sweater",
       "brand": "Quince, cashmere"
-    },
-    {
-      "match": "qi sleep tea",
-      "label": "Sleep tea",
-      "brand": "The Qi"
     },
     {
       "match": "rocco",
@@ -618,16 +623,6 @@
       "after": 990000005
     },
     {
-      "id": 990000007,
-      "title": "The Qi Sleep Tea (25 cups)",
-      "image": "https://cdn.shopify.com/s/files/1/0002/9317/5359/files/TheQisleepteafront.jpg?v=1776370713",
-      "link": "https://the-qi.com/products/sleep-wellness-tea?rfsn=9286573.17ddaf9",
-      "domain": "the-qi.com",
-      "space": "What's in my kitchen",
-      "after": 60213576,
-      "_link": "Dec 6 2026, Maisy: add the Qi sleep tea. Her Refersion link (rfsn=9286573.17ddaf9, from the Aug 18 2026 welcome email), pointed at the product page."
-    },
-    {
       "id": 990000008,
       "title": "Nintendo Switch 2 Pro Controller, black",
       "image": "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/a4453f83-a199-4755-9e9b-72f0fa17e54f.jpg",
@@ -645,6 +640,25 @@
       "domain": "quince.com",
       "space": "What I'm wearing",
       "_link": "Dec 7 2026, Maisy: the slouch sweater she wears in the cozy night gaming reel (Dec 6). Quince Creator link (Impact) made Dec 7, lands on the Dune Red colour."
+    },
+    {
+      "id": 990000010,
+      "title": "Teapot Kyusu TOKI Gray, Jinsui Tokoname",
+      "image": "https://www.kototea.com/wp-content/uploads/2023/06/Toki-Gray-1.jpg",
+      "link": "https://www.kototea.com/product/teapot-kyusu-toki-gray-jinsui-tokoname/",
+      "domain": "kototea.com",
+      "space": "My tea set",
+      "_link": "Dec 7 2026, Maisy: her teapot (the cozy night gaming reel). Koto Tea has no affiliate programme, so a plain link: it answers what people asked."
+    },
+    {
+      "id": 990000012,
+      "title": "The Qi Sleep Super Blend (60 cup pouch)",
+      "image": "https://cdn.shopify.com/s/files/1/0002/9317/5359/files/TheQiSleepTeapouch.jpg?v=1776372169",
+      "link": "https://the-qi.com/products/sleep-tea-refill-standup-pouch?rfsn=9286573.17ddaf9",
+      "domain": "the-qi.com",
+      "space": "My tea set",
+      "after": 990000010,
+      "_link": "Dec 7 2026: the pouch she pours from in the reel (her May 2026 Qi order #34404). Refersion link, 20%."
     }
   ],
   "crops": {
@@ -735,6 +749,16 @@
     }
   },
   "spaces": [
+    {
+      "title": "My tea set",
+      "photo": "space-tea",
+      "alt": "Maisy setting down the walnut Zen Tray with a cream kyusu teapot, a teacup and two mandarins",
+      "lists": [],
+      "lead": [
+        94181507
+      ],
+      "note": "Dec 7 2026, Maisy: people asked for the tea set under the cozy night gaming reel, so it leads the page for now. Zen Tray first (ours), then the teapot (Koto Tea, no affiliate) and the Qi pouch. Her cup isn't linked: Koto's matching TOKI yunomi is a wide bowl, not the cup in the reel. Photo from the reel at 10.8s. Move it below the desk once the reel quiets down."
+    },
     {
       "title": "What's on my desk",
       "photo": "space-desk",
