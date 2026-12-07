@@ -156,6 +156,11 @@
   ],
   "names": [
     {
+      "match": "qi sleep tea",
+      "label": "Sleep tea",
+      "brand": "The Qi"
+    },
+    {
       "match": "rocco",
       "label": "Mini fridge",
       "brand": "Rocco",
@@ -601,6 +606,16 @@
       "domain": "stickietech.com",
       "space": "What I play on",
       "after": 990000005
+    },
+    {
+      "id": 990000007,
+      "title": "The Qi Sleep Tea (25 cups)",
+      "image": "https://cdn.shopify.com/s/files/1/0002/9317/5359/files/TheQisleepteafront.jpg?v=1776370713",
+      "link": "https://the-qi.com/products/sleep-wellness-tea?rfsn=9286573.17ddaf9",
+      "domain": "the-qi.com",
+      "space": "What's in my kitchen",
+      "after": 60213576,
+      "_link": "Dec 6 2026, Maisy: add the Qi sleep tea. Her Refersion link (rfsn=9286573.17ddaf9, from the Aug 18 2026 welcome email), pointed at the product page."
     }
   ],
   "crops": {
