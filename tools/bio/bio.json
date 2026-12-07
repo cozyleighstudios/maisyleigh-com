@@ -93,13 +93,36 @@
     {
       "key": "gift-guide",
       "name": "The Cozyleigh gift guide",
-      "line": "Add a little zen to their desk · gifts under $40",
       "link": "https://cozyleigh.studio/pages/gifts",
-      "from": "2026-12-01",
-      "until": "2026-12-20",
       "alt": "The Winter Edition: a Cranberry charger stand, the four Persimmon Pod Ornaments, a stack of Fa Trinket Trays and a Powder Blue charger stand, among winterberry",
       "photo": "winter-edition",
-      "_photo": "Dec 7 2026, Maisy: an aesthetic collage with our Winter Edition. Four shots from the Dec 5 winter shoot (Shopify Files cozyleigh-winter26-*), made into one 16:9 picture, no words on it."
+      "_photo": "Dec 7 2026, Maisy: an aesthetic collage with our Winter Edition. Four shots from the Dec 5 winter shoot (Shopify Files cozyleigh-winter26-*), made into one 16:9 picture, no words on it.",
+      "line": "Winter Edition opens tonight at 8PM ET",
+      "from": "2026-12-01",
+      "until": "2026-12-07",
+      "_line": "Dec 7 2026, Maisy: the line matches the Winter Edition collage (was 'gifts under $40', but the stands in it may cost more). Opening time and the Dec 15 order-by date from the Dec 6 Winter Edition post. Three rows so the words follow the date. Kept under about 47 characters so the Shop button stays beside the words on a phone."
+    },
+    {
+      "key": "gift-guide",
+      "name": "The Cozyleigh gift guide",
+      "link": "https://cozyleigh.studio/pages/gifts",
+      "alt": "The Winter Edition: a Cranberry charger stand, the four Persimmon Pod Ornaments, a stack of Fa Trinket Trays and a Powder Blue charger stand, among winterberry",
+      "photo": "winter-edition",
+      "_photo": "Dec 7 2026, Maisy: an aesthetic collage with our Winter Edition. Four shots from the Dec 5 winter shoot (Shopify Files cozyleigh-winter26-*), made into one 16:9 picture, no words on it.",
+      "line": "Winter Edition · order by Dec 15 for Christmas",
+      "from": "2026-12-08",
+      "until": "2026-12-15"
+    },
+    {
+      "key": "gift-guide",
+      "name": "The Cozyleigh gift guide",
+      "link": "https://cozyleigh.studio/pages/gifts",
+      "alt": "The Winter Edition: a Cranberry charger stand, the four Persimmon Pod Ornaments, a stack of Fa Trinket Trays and a Powder Blue charger stand, among winterberry",
+      "photo": "winter-edition",
+      "_photo": "Dec 7 2026, Maisy: an aesthetic collage with our Winter Edition. Four shots from the Dec 5 winter shoot (Shopify Files cozyleigh-winter26-*), made into one 16:9 picture, no words on it.",
+      "line": "Five winter colours and our first ornament",
+      "from": "2026-12-16",
+      "until": "2026-12-20"
     }
   ],
   "reads": [
