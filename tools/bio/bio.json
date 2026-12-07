@@ -156,6 +156,16 @@
   ],
   "names": [
     {
+      "match": "switch 2 pro controller",
+      "label": "Controller",
+      "brand": "Switch 2 Pro Controller"
+    },
+    {
+      "match": "slouchy blouson",
+      "label": "Slouch sweater",
+      "brand": "Quince, cashmere"
+    },
+    {
       "match": "qi sleep tea",
       "label": "Sleep tea",
       "brand": "The Qi"
@@ -616,6 +626,25 @@
       "space": "What's in my kitchen",
       "after": 60213576,
       "_link": "Dec 6 2026, Maisy: add the Qi sleep tea. Her Refersion link (rfsn=9286573.17ddaf9, from the Aug 18 2026 welcome email), pointed at the product page."
+    },
+    {
+      "id": 990000008,
+      "title": "Nintendo Switch 2 Pro Controller, black",
+      "image": "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/a4453f83-a199-4755-9e9b-72f0fa17e54f.jpg",
+      "link": "https://bestbuycreators.7tiv.net/NG7yGv",
+      "domain": "bestbuycreators.7tiv.net",
+      "space": "What I play on",
+      "after": 990000005,
+      "_link": "Dec 7 2026, Maisy: the controller in her cozy night gaming reel (Dec 6). Best Buy creator link (Impact) made Dec 7."
+    },
+    {
+      "id": 990000009,
+      "title": "Quince 100% Mongolian Cashmere Slouchy Blouson Sleeve Crewneck, Dune Red",
+      "image": "https://images.quince.com/1zj2Ug3nZQOCpv6PYmsix0/c2f1bdfd6a364983f94f7a7e6b5b2e1f/W-SWT-274-DUNERED-01_EDITED.jpg?w=1600&fm=jpg",
+      "link": "https://goto.quince.com/3kg0kX",
+      "domain": "quince.com",
+      "space": "What I'm wearing",
+      "_link": "Dec 7 2026, Maisy: the slouch sweater she wears in the cozy night gaming reel (Dec 6). Quince Creator link (Impact) made Dec 7, lands on the Dune Red colour."
     }
   ],
   "crops": {
@@ -778,6 +807,11 @@
       "lists": [],
       "more": [],
       "note": "Dec 1 2026, Maisy: add PlayStation and Switch 2. The consoles are own_items (Best Buy creator links, Impact qWajgy, 9V7Yey); the Cocoa travel pouch (Switch 2 size) is her ShopMy pin from the gaming desk video, kept as an own item through its ShopMy link so it sits after the consoles. Three, one full row."
+    },
+    {
+      "title": "What I'm wearing",
+      "lists": [],
+      "note": "Dec 7 2026, Maisy: the Quince slouch sweater from the cozy night gaming reel. Quince pieces she wears in new content go here (Impact links)."
     }
   ],
   "_hide_links": "Dec 1 2026: the ShopMy stool pin (53209344) now points at the Black/Black Metal Slow Mornings stool Sundays still sells, so it earns again; the own_items stand-in is gone."

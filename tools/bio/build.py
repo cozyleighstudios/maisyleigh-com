@@ -659,14 +659,14 @@ def build_spaces(shop):
         lead_n = len([i for i in sp.get('lead', []) if i in every_pin])
         items = [t for _, t in ts[:lead_n]] + [t for s_, t in ts[lead_n:] if s_] + [t for s_, t in ts[lead_n:] if not s_]
         extra = len(items) % 3
-        if extra and len(items) > 3:  # three across: never a lonely tile on the last row
+        if extra and len(items) > 4:  # three across: never a lonely tile on the last row (four sit two by two)
             problems_note = f"{sp['title']}: the last {extra} in ShopMy's order left off so the last row is full ({len(items)} in all)."
             print('NOTE:', problems_note)
             items = items[:len(items) - extra]
         photo = own_photo(sp['photo']) if sp.get('photo') else None
-        cols = 'g2' if len(items) == 2 else 'g3'  # two things sit two across, never a gap in a row of three
+        cols = 'g2' if len(items) in (1, 2, 4) else 'g3'  # one, two or four things sit two across, never a gap in a row of three
         pic = f'<img class="space" src="{photo}" width="1500" height="1000" alt="{e(sp.get("alt", sp["title"]))}" loading="lazy">' if photo else ''
-        sections.append(f'<section class="sec" id="{slug}"><div class="wrap"><div class="sec-hd"><h2>{e(sp["title"])}</h2><span>{len(items)} things</span></div>{pic}{grid(items, cols)}</div></section>')
+        sections.append(f'<section class="sec" id="{slug}"><div class="wrap"><div class="sec-hd"><h2>{e(sp["title"])}</h2><span>{len(items)} thing{"" if len(items) == 1 else "s"}</span></div>{pic}{grid(items, cols)}</div></section>')
     if not sections:
         sys.exit('No space could be built. Nothing was written.')
     rows = live_codes()
