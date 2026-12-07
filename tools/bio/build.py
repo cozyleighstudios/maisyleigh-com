@@ -601,7 +601,15 @@ def studio_now():
             q += [('utm_source', 'maisyleigh.com'), ('utm_medium', 'bio'), ('utm_campaign', 'profile'), ('utm_content', slug)]
             link = urllib.parse.urlunparse(u._replace(query=urllib.parse.urlencode(q)))
             pic = None
-            if r.get('image'):  # a photo card on top of the row, like the Watch & read video (Maisy: "use the hero img")
+            if r.get('photo'):  # our own picture in tools/bio/photos (a collage we made), copied as it is
+                import shutil
+                src, dst = os.path.join(HERE, 'photos', r['photo'] + '.jpg'), os.path.join(IMG, 'now-' + r['photo'] + '.jpg')
+                if os.path.exists(src):
+                    shutil.copyfile(src, dst)
+                    pic = 'img/now-' + r['photo'] + '.jpg'
+                else:
+                    problems.append(f"studio_now {slug}: tools/bio/photos/{r['photo']}.jpg is missing.")
+            elif r.get('image'):  # a photo card on top of the row, like the Watch & read video (Maisy: "use the hero img")
                 pic, _ = picture(r['image'], 'now-' + slug, size=1200)
             img = (f'<img src="{pic}" width="1200" height="675" alt="{e(r.get("alt", r["name"]))}" loading="lazy"'
                    + (f' style="object-position:{e(r["focus"])}"' if r.get('focus') else '') + '>') if pic else ''
