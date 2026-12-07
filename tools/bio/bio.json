@@ -97,9 +97,9 @@
       "link": "https://cozyleigh.studio/pages/gifts",
       "from": "2026-12-01",
       "until": "2026-12-20",
-      "image": "https://cozyleigh.studio/cdn/shop/files/cozyleigh-fall26-edit-burgundy-stand-zen-tray-cosmos.jpg?width=1600",
-      "focus": "50% 52%",
-      "alt": "A burgundy charger stand and a yellow puck on a walnut tray, with pink cosmos"
+      "alt": "The Winter Edition: a Cranberry charger stand, the four Persimmon Pod Ornaments, a stack of Fa Trinket Trays and a Powder Blue charger stand, among winterberry",
+      "photo": "winter-edition",
+      "_photo": "Dec 7 2026, Maisy: an aesthetic collage with our Winter Edition. Four shots from the Dec 5 winter shoot (Shopify Files cozyleigh-winter26-*), made into one 16:9 picture, no words on it."
     }
   ],
   "reads": [
@@ -750,16 +750,6 @@
   },
   "spaces": [
     {
-      "title": "My tea set",
-      "photo": "space-tea",
-      "alt": "Maisy's hands on the walnut Zen Tray with a cream kyusu teapot, a teacup and two mandarins",
-      "lists": [],
-      "lead": [
-        94181507
-      ],
-      "note": "Dec 7 2026, Maisy: people asked for the tea set under the cozy night gaming reel, so it leads the page for now. Zen Tray first (ours), then the teapot (Koto Tea, no affiliate) and the Qi pouch. Her cup isn't linked: Koto's matching TOKI yunomi is a wide bowl, not the cup in the reel. Photo from the reel at 11.75s (Dec 7: sharpest still frame, tray settled, before the tea bag and caption come in). Move it below the desk once the reel quiets down."
-    },
-    {
       "title": "What's on my desk",
       "photo": "space-desk",
       "alt": "Maisy's desk between two windows: maple desk shelf, monitor, phone on the charger stand, AirPods on the puck, keyboard and matcha desk mat",
@@ -782,6 +772,16 @@
         94185160
       ],
       "note": "Fall shoot DSCF1157 (Oct 2026), the desk between two windows. Items: what's in the photo, then the chair, mug and lamp, then speakers, keyboard and headphones (Nov 25 2026). Dec 1 2026: AirPods Pro 3 (on the puck in the photo) in place of the Sony headphones, which aren't in it. Dec 1 2026, Maisy: add Rocco (her old liinks.co page: \"my new home office mini fridge\"; Impact pays 10%). It takes the Kanto speakers' spot (not in the photo, fewer taps), so the desk stays 15."
+    },
+    {
+      "title": "My tea set",
+      "photo": "space-tea",
+      "alt": "Maisy's hands on the walnut Zen Tray with a cream kyusu teapot, a teacup and two mandarins",
+      "lists": [],
+      "lead": [
+        94181507
+      ],
+      "note": "Dec 7 2026, Maisy: people asked for the tea set under the cozy night gaming reel, so it leads the page for now. Zen Tray first (ours), then the teapot (Koto Tea, no affiliate) and the Qi pouch. Her cup isn't linked: Koto's matching TOKI yunomi is a wide bowl, not the cup in the reel. Photo from the reel at 11.75s (Dec 7: sharpest still frame, tray settled, before the tea bag and caption come in). Move it below the desk once the reel quiets down. Dec 7, Maisy: moved a bit lower, right after the desk."
     },
     {
       "title": "What's in my living room",
