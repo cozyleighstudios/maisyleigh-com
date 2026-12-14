@@ -206,6 +206,11 @@
       "brand": "Quince, cashmere"
     },
     {
+      "match": "way-high curve jean",
+      "label": "Jeans",
+      "brand": "Everlane, Way-High Curve"
+    },
+    {
       "match": "rocco",
       "label": "Mini fridge",
       "brand": "Rocco",
@@ -702,6 +707,16 @@
       "space": "What's on my desk",
       "after": 94181544,
       "_link": "Dec 7 2026, Maisy: the Christmas desk reel (DgqntpGtHxC) shows the ornaments hanging off her wall shelf. Opens on Cherry Red. It takes the Zen Book Stand's spot (sold out in every size) so the desk stays 15."
+    },
+    {
+      "id": 990000013,
+      "title": "Everlane The Way-High Curve Jean, Ocean, 27\" inseam",
+      "image": "https://cdn.shopify.com/s/files/1/0623/7916/3734/files/0f9ba8b2_365a.jpg?v=1778173203",
+      "link": "https://www.pjatr.com/t/TEFNS0VFQUZISEZGSEFFREhLRE0?url=https%3A%2F%2Fwww.everlane.com%2Fproducts%2Fwomens-way-high-curve-jean-mdind",
+      "domain": "everlane.com",
+      "space": "What I'm wearing",
+      "after": 990000009,
+      "_link": "Dec 14 2026, Maisy: her jeans (Everlane order E10401274, Dec 1, size 27). Pepperjam link from her Ascend link generator (publisher 244224), lands on the Ocean 27\" jean; checked it redirects with her publisher id."
     }
   ],
   "crops": {
@@ -877,7 +892,7 @@
     {
       "title": "What I'm wearing",
       "lists": [],
-      "note": "Dec 7 2026, Maisy: the Quince slouch sweater from the cozy night gaming reel. Quince pieces she wears in new content go here (Impact links)."
+      "note": "Dec 7 2026, Maisy: the Quince slouch sweater from the cozy night gaming reel. Quince pieces she wears in new content go here (Impact links). Dec 14 2026: her Everlane Way-High Curve jeans (Pepperjam)."
     }
   ],
   "_hide_links": "Dec 1 2026: the ShopMy stool pin (53209344) now points at the Black/Black Metal Slow Mornings stool Sundays still sells, so it earns again; the own_items stand-in is gone.",
