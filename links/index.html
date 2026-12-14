@@ -24,9 +24,14 @@ function send(k,s,n){try{var q=new URLSearchParams({k:k});if(s)q.set('s',s);if(n
 if(window.fetch){fetch(u,{mode:'no-cors',keepalive:true,credentials:'omit'}).catch(function(){})}else{new Image().src=u}}catch(e){}}
 function txt(el,sel){var b=el.querySelector(sel);return b?b.textContent:''}
 send('view');window.mlTap=send;
-// How far people get (Dec 14 2026): one 'seen' per section per open, when its top passes three quarters of the screen.
-try{if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){send('seen',x.target.id);io.unobserve(x.target)}})},{rootMargin:'0px 0px -25% 0px'});
-document.querySelectorAll('main section[id]').forEach(function(s){io.observe(s)})}}catch(e){}
+// How far people get (Dec 14 2026): each section counts once per open when its top passes three quarters of the
+// screen. Batched (s=a,b,c) and sent 1.5s after scrolling finds no new section, or when the page is left, so an open is
+// one or two requests and one write on the server, never one per section.
+try{if('IntersectionObserver' in window){var seen=[],tm=null;
+function flush(){clearTimeout(tm);tm=null;if(seen.length){send('seen',seen.join(','));seen=[]}}
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){seen.push(x.target.id);io.unobserve(x.target)}});if(seen.length){clearTimeout(tm);tm=setTimeout(flush,1500)}},{rootMargin:'0px 0px -25% 0px'});
+document.querySelectorAll('main section[id]').forEach(function(s){io.observe(s)});
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')flush()});addEventListener('pagehide',flush)}}catch(e){}
 document.addEventListener('click',function(ev){try{var el=ev.target.closest('a,button');if(!el)return;var sec=el.closest('section');var sid=sec&&sec.id;
 if(el.matches('.soc a'))return send('social','profile',(el.getAttribute('aria-label')||'').split(',')[0]);
 if(el.matches('.shop'))return send('shop','profile');
