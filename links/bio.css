@@ -97,6 +97,23 @@ a.code em::after{content:"\2197";margin-left:5px}  /* a sale with no code opens 
 .ft p{font-size:13px;color:var(--muted);max-width:30em}
 .ft small{display:block;margin-top:8px;font-size:13px;color:var(--muted)}
 
+/* the monthly drop signup and the "Can't find something?" row (Maisy, Dec 14 2026) */
+.join .join-ph{aspect-ratio:3/2;object-fit:cover;border-radius:10px;margin-bottom:14px}
+.join-line{font-size:var(--fs-body);line-height:1.5}
+.jf{display:flex;gap:8px;margin-top:14px}
+.jf input{flex:1;min-width:0;height:48px;border:1px solid #d9cfbf;border-radius:999px;background:var(--paper);padding:0 18px;font:400 var(--fs-body)/1 var(--sans);color:var(--ink)}
+.jf button{height:48px;padding:0 20px;border:0;border-radius:999px;background:var(--ink);color:var(--paper);font:500 var(--fs-small)/1 var(--sans);letter-spacing:.02em;cursor:pointer}
+.jf button:disabled{opacity:.6}
+.jf-msg{font-size:var(--fs-small);margin-top:12px}
+.jf-msg.bad{color:#a4442c}
+.join .fine,.askf .fine{display:block;font-size:13px;color:var(--muted);margin-top:10px}
+.ask{padding:4px 0 28px}
+.ask .code em{text-transform:uppercase}
+.ask .code em::after{content:none}
+.askf{padding-bottom:4px}
+.askf textarea{width:100%;min-height:88px;margin-top:12px;border:1px solid var(--hair);border-radius:10px;background:#fff;padding:12px 14px;font:400 var(--fs-body)/1.4 var(--sans);color:var(--ink);resize:vertical}
+.askf .jf{margin-top:10px}
+
 @media (min-width:768px){
   .profile{padding-top:32px}
   .sec{padding:36px 0 40px}

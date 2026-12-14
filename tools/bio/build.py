@@ -322,7 +322,7 @@ PROFILE = '''<header class="profile"><div class="wrap">
 <a class="shop" href="https://cozyleigh.studio/?utm_source=maisyleigh.com&amp;utm_medium=bio&amp;utm_campaign=profile&amp;utm_content=profile">Shop Cozyleigh</a></div>%STUDIO_NOW%
 </div></header>'''
 FOOT = '''</main><footer class="ft"><div class="wrap"><p>Some links earn me a small commission, at no cost to you.</p><small>&copy; 2026 Maisy Leigh</small></div></footer>%s</body></html>'''
-COPY_JS = '''<script>document.querySelectorAll('button.code').forEach(function(b){b.addEventListener('click',function(){var c=b.dataset.code,t=b.querySelector('em');
+COPY_JS = '''<script>document.querySelectorAll('button.code[data-code]').forEach(function(b){b.addEventListener('click',function(){var c=b.dataset.code,t=b.querySelector('em');
 function done(){t.textContent='Copied';setTimeout(function(){t.textContent=c},1600)}
 if(navigator.clipboard){navigator.clipboard.writeText(c).then(done,function(){})}})});</script>'''
 # Counts what people open and tap (Maisy, Nov 26 2026), sent to the studio server through the shop's app proxy.
@@ -335,7 +335,7 @@ send('view');
 document.addEventListener('click',function(ev){try{var el=ev.target.closest('a,button');if(!el)return;var sec=el.closest('section');var sid=sec&&sec.id;
 if(el.matches('.soc a'))return send('social','profile',(el.getAttribute('aria-label')||'').split(',')[0]);
 if(el.matches('.shop'))return send('shop','profile');
-if(el.matches('button.code'))return send('code','codes',el.dataset.code);
+if(el.matches('button.code[data-code]'))return send('code','codes',el.dataset.code);
 if(el.matches('.yt'))return send('video','watch');
 if(el.matches('.post'))return send('letter','watch');
 if(el.closest('.studio-now'))return send('thing','profile',txt(el,'b'));
@@ -357,6 +357,25 @@ document.querySelectorAll('[data-code-until]').forEach(function(el){if(el.datase
 document.querySelectorAll('[data-sale-until]').forEach(function(el){if(el.dataset.saleUntil<t)el.textContent=el.dataset.usual});
 var done=false;document.querySelectorAll('.studio-now[data-show-from]').forEach(function(el){var on=!done&&el.dataset.showFrom<=t&&t<=el.dataset.showUntil;el.hidden=!on;done=done||on});
 }catch(e){}})();</script>'''
+# The drop signup and the ask row (Dec 14 2026). Klaviyo's public client API with the store's public site id, like the
+# shop's links page (sections/cozyleigh-links-join.liquid) and its wish forms (assets/cozyleigh-wish.js).
+FORMS_JS = '''<script>(function(){var K='https://a.klaviyo.com/client/',H={'Content-Type':'application/vnd.api+json',revision:'2024-10-15'},RE=/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;
+function say(f,t,bad){var m=f.parentNode.querySelector('.jf-msg')||f.querySelector('.jf-msg');m.textContent=t;m.hidden=false;m.classList.toggle('bad',!!bad)}
+var j=document.querySelector('form.jf[data-list]');
+if(j){try{if(localStorage.getItem('ml_join_'+j.dataset.list)){j.hidden=true;say(j,j.dataset.ok)}}catch(e){}
+j.addEventListener('submit',function(ev){ev.preventDefault();var i=j.querySelector('input'),b=j.querySelector('button'),m=(i.value||'').trim();
+if(!RE.test(m)){say(j,'Please check your email.',true);i.focus();return}b.disabled=true;
+fetch(K+'subscriptions/?company_id='+encodeURIComponent(j.dataset.site),{method:'POST',headers:H,body:JSON.stringify({data:{type:'subscription',attributes:{custom_source:j.dataset.source,profile:{data:{type:'profile',attributes:{email:m}}}},relationships:{list:{data:{type:'list',id:j.dataset.list}}}}})})
+.then(function(r){if(!r.ok)throw r.status;try{localStorage.setItem('ml_join_'+j.dataset.list,'1')}catch(e){}j.hidden=true;say(j,j.dataset.ok)})
+.catch(function(){say(j,j.dataset.err,true);b.disabled=false})})}
+var o=document.querySelector('.ask-open'),a=document.getElementById('ask-form');
+if(o&&a){o.addEventListener('click',function(){var on=o.getAttribute('aria-expanded')!=='true';o.setAttribute('aria-expanded',on?'true':'false');a.hidden=!on;if(on)a.querySelector('textarea').focus({preventScroll:true})});
+a.addEventListener('submit',function(ev){ev.preventDefault();var n=(a.querySelector('textarea').value||'').trim(),i=a.querySelector('input'),m=(i.value||'').trim(),b=a.querySelector('button');
+if(!n){say(a,'Tell me what you saw.',true);a.querySelector('textarea').focus();return}if(m&&!RE.test(m)){say(a,'Please check your email.',true);i.focus();return}b.disabled=true;
+var who=m?{email:m}:{anonymous_id:'ml-'+Date.now().toString(36)+Math.random().toString(36).slice(2,8)};
+fetch(K+'events/?company_id='+encodeURIComponent(a.dataset.site),{method:'POST',headers:H,body:JSON.stringify({data:{type:'event',attributes:{properties:{batch:a.dataset.batch,note:n.slice(0,500),keep_posted:!!m,page:'maisyleigh.com/links'},metric:{data:{type:'metric',attributes:{name:'Batch Wish'}}},profile:{data:{type:'profile',attributes:who}}}}})})
+.then(function(r){if(!r.ok)throw r.status;a.querySelector('textarea').value='';say(a,a.dataset.ok);b.disabled=false})
+.catch(function(){say(a,a.dataset.err,true);b.disabled=false})})}})();</script>'''
 DISCLOSE = 'Some links earn me a small commission, at no cost to you.'
 
 
@@ -624,6 +643,43 @@ def studio_now():
     return ''.join(out)
 
 
+def join_section():
+    """The monthly drop signup (Maisy, Dec 14 2026): a sand card after bio.json join.after, in Watch & read's look.
+    Signs up to the email club through Klaviyo's public client API (JOIN_JS), the same list as the shop's links page."""
+    j = CFG.get('join')
+    if not j:
+        return ''
+    pic = ''
+    if j.get('photo'):
+        import shutil
+        src, dst = os.path.join(HERE, 'photos', j['photo'] + '.jpg'), os.path.join(IMG, 'join-' + j['photo'] + '.jpg')
+        if os.path.exists(src):
+            shutil.copyfile(src, dst)
+            pic = f'<img class="join-ph" src="img/join-{e(j["photo"])}.jpg" width="1000" height="667" alt="{e(j.get("alt", ""))}" loading="lazy">'
+        else:
+            problems.append(f"join: tools/bio/photos/{j['photo']}.jpg is missing, so the drop card has no photo.")
+    return (f'<section class="sec sand join" id="join"><div class="wrap"><div class="sec-hd"><h2>{e(j["heading"])}</h2><span>{e(j.get("label", ""))}</span></div>{pic}'
+            f'<p class="join-line">{e(j["line"])}</p>'
+            f'<form class="jf" novalidate data-site="{e(j["site"])}" data-list="{e(j["list"])}" data-source="{e(j["source"])}" data-ok="{e(j["success"])}" data-err="{e(j["error"])}">'
+            f'<input type="email" name="email" autocomplete="email" inputmode="email" required placeholder="{e(j["placeholder"])}" aria-label="{e(j["placeholder"])}">'
+            f'<button type="submit">{e(j["button"])}</button></form><p class="jf-msg" role="status" aria-live="polite" hidden></p>'
+            f'<small class="fine">{e(j["fine"])}</small></div></section>')
+
+
+def ask_section():
+    """'Can't find something from a video?' (Maisy, Dec 14 2026): one row in the codes' style; ASK opens a note and an
+    optional email. Sends a Klaviyo 'Batch Wish' event (ASK_JS) so asks land on the wishes board."""
+    a = CFG.get('ask')
+    if not a:
+        return ''
+    return (f'<section class="ask" id="ask"><div class="wrap"><ul class="codes"><li><button class="code ask-open" type="button" aria-expanded="false" aria-controls="ask-form">'
+            f'<span><b>{e(a["title"])}</b><small>{e(a["line"])}</small></span><em>{e(a["button"])}</em></button></li></ul>'
+            f'<form class="askf" id="ask-form" novalidate hidden data-site="{e(a["site"])}" data-batch="{e(a["batch"])}" data-ok="{e(a["success"])}" data-err="{e(a["error"])}">'
+            f'<textarea name="note" rows="3" maxlength="500" placeholder="{e(a["placeholder"])}" aria-label="What did you see?"></textarea>'
+            f'<div class="jf"><input type="email" name="email" autocomplete="email" inputmode="email" placeholder="{e(a["email_placeholder"])}" aria-label="{e(a["email_placeholder"])}">'
+            f'<button type="submit">{e(a["send"])}</button></div><p class="jf-msg" role="status" aria-live="polite" hidden></p><small class="fine">{e(a["fine"])}</small></form></div></section>')
+
+
 def nice_day(day):
     import datetime
     try:
@@ -678,6 +734,8 @@ def build_spaces(shop):
         cols = 'g2' if len(items) in (1, 2, 4) else 'g3'  # one, two or four things sit two across, never a gap in a row of three
         pic = f'<img class="space" src="{photo}" width="1500" height="1000" alt="{e(sp.get("alt", sp["title"]))}" loading="lazy">' if photo else ''
         sections.append(f'<section class="sec" id="{slug}"><div class="wrap"><div class="sec-hd"><h2>{e(sp["title"])}</h2><span>{len(items)} thing{"" if len(items) == 1 else "s"}</span></div>{pic}{grid(items, cols)}</div></section>')
+        if CFG.get('join', {}).get('after') == sp['title']:
+            sections.append(join_section())
     if not sections:
         sys.exit('No space could be built. Nothing was written.')
     rows = live_codes()
@@ -685,11 +743,11 @@ def build_spaces(shop):
     sales = any(not c.get('code') for c in rows)  # a sale with no code is a link, so the heading says both
     head = '<h2>Codes &amp; sales</h2><span>Tap to copy or shop</span>' if sales else '<h2>My codes</h2><span>Tap to copy</span>'
     counts, video, letter = read_channels()
-    body = ''.join(sections) + f'<section class="sec" id="codes"><div class="wrap"><div class="sec-hd">{head}</div><ul class="codes">{codes}</ul></div></section>'
+    body = ''.join(sections) + ask_section() + f'<section class="sec" id="codes"><div class="wrap"><div class="sec-hd">{head}</div><ul class="codes">{codes}</ul></div></section>'
     body += watch_section(video, letter)
     for old in glob.glob(os.path.join(OUT, '*.html')):
         os.remove(old)  # the per-post pages are gone; one page now
-    open(os.path.join(OUT, 'index.html'), 'w').write(HEAD % ('Links', 'Everything on my desk and around my home, with links.', shop_button(PROFILE.replace(SOCIALS, soc_counts(counts))).replace('%STUDIO_NOW%', studio_now())) + body + FOOT % (DATE_JS + COPY_JS + TAP_JS + DM_JS))
+    open(os.path.join(OUT, 'index.html'), 'w').write(HEAD % ('Links', 'Everything on my desk and around my home, with links.', shop_button(PROFILE.replace(SOCIALS, soc_counts(counts))).replace('%STUDIO_NOW%', studio_now())) + body + FOOT % (DATE_JS + COPY_JS + TAP_JS + DM_JS + FORMS_JS))
     print(f"Wrote the bio page to {OUT}: {len(sections)} spaces.")
     for p in problems:
         print('PROBLEM:', p)
