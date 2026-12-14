@@ -901,5 +901,36 @@
     "94180881": "53303298326744",
     "94181528": "53336352358616",
     "94181544": "53303341121752"
+  },
+  "join": {
+    "_about": "Dec 14 2026, Maisy: the monthly drop signup, after 'My tea set'. Joins the email club (Klaviyo Newsletter SkAn5S, the same list as the shop's links page), which gets each drop early. Swap photo and alt each drop (photo = tools/bio/photos/<photo>.jpg). Never promise how many emails: the club gets more than one a month.",
+    "after": "My tea set",
+    "heading": "Get our next drop early",
+    "label": "Once a month",
+    "photo": "drop-december-2026",
+    "alt": "December's drop: the Cranberry charger stand and a Fa trinket tray on a walnut Zen Tray",
+    "line": "Every month we release a small batch of new pieces from our studio. Join our email club and you can shop each drop before everyone else.",
+    "placeholder": "Your email",
+    "button": "Join",
+    "fine": "You'll join the Cozyleigh Family, our email club. Unsubscribe anytime.",
+    "success": "You're in. We'll email you before the next drop opens.",
+    "error": "That didn't go through. Please try again.",
+    "site": "W46pAK",
+    "list": "SkAn5S",
+    "source": "maisyleigh.com links: next drop"
+  },
+  "ask": {
+    "_about": "Dec 14 2026, Maisy: 'Can't find something from a video?' row after the last space. Sends a Klaviyo 'Batch Wish' event (batch below), so asks land on the Notion wishes board and the Monday tally. Email optional; never signs anyone up.",
+    "title": "Can't find something from a video?",
+    "line": "Tell me what it is and I'll add it here",
+    "button": "Ask",
+    "placeholder": "e.g. the aroma stone in my morning ritual reel",
+    "email_placeholder": "Email, to hear when it's added",
+    "send": "Send",
+    "fine": "Email is optional.",
+    "success": "Thank you! I'll add it to the page.",
+    "error": "That didn't go through. Please try again.",
+    "site": "W46pAK",
+    "batch": "Add to my links page"
   }
 }
