@@ -23,7 +23,10 @@ if(navigator.clipboard){navigator.clipboard.writeText(c).then(done,function(){})
 function send(k,s,n){try{var q=new URLSearchParams({k:k});if(s)q.set('s',s);if(n)q.set('n',String(n).trim().slice(0,60));var u=U+q;
 if(window.fetch){fetch(u,{mode:'no-cors',keepalive:true,credentials:'omit'}).catch(function(){})}else{new Image().src=u}}catch(e){}}
 function txt(el,sel){var b=el.querySelector(sel);return b?b.textContent:''}
-send('view');
+send('view');window.mlTap=send;
+// How far people get (Dec 14 2026): one 'seen' per section per open, when its top passes three quarters of the screen.
+try{if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){send('seen',x.target.id);io.unobserve(x.target)}})},{rootMargin:'0px 0px -25% 0px'});
+document.querySelectorAll('main section[id]').forEach(function(s){io.observe(s)})}}catch(e){}
 document.addEventListener('click',function(ev){try{var el=ev.target.closest('a,button');if(!el)return;var sec=el.closest('section');var sid=sec&&sec.id;
 if(el.matches('.soc a'))return send('social','profile',(el.getAttribute('aria-label')||'').split(',')[0]);
 if(el.matches('.shop'))return send('shop','profile');
@@ -42,7 +45,7 @@ if(j){try{if(localStorage.getItem('ml_join_'+j.dataset.list)){j.hidden=true;say(
 j.addEventListener('submit',function(ev){ev.preventDefault();var i=j.querySelector('input'),b=j.querySelector('button'),m=(i.value||'').trim();
 if(!RE.test(m)){say(j,'Please check your email.',true);i.focus();return}b.disabled=true;
 fetch(K+'subscriptions/?company_id='+encodeURIComponent(j.dataset.site),{method:'POST',headers:H,body:JSON.stringify({data:{type:'subscription',attributes:{custom_source:j.dataset.source,profile:{data:{type:'profile',attributes:{email:m}}}},relationships:{list:{data:{type:'list',id:j.dataset.list}}}}})})
-.then(function(r){if(!r.ok)throw r.status;try{localStorage.setItem('ml_join_'+j.dataset.list,'1')}catch(e){}j.hidden=true;say(j,j.dataset.ok)})
+.then(function(r){if(!r.ok)throw r.status;try{localStorage.setItem('ml_join_'+j.dataset.list,'1')}catch(e){}j.hidden=true;say(j,j.dataset.ok);if(window.mlTap)mlTap('join','join')})
 .catch(function(){say(j,j.dataset.err,true);b.disabled=false})})}
 var o=document.querySelector('.ask-open'),a=document.getElementById('ask-form');
 if(o&&a){o.addEventListener('click',function(){var on=o.getAttribute('aria-expanded')!=='true';o.setAttribute('aria-expanded',on?'true':'false');a.hidden=!on;if(on)a.querySelector('textarea').focus({preventScroll:true})});
@@ -50,5 +53,5 @@ a.addEventListener('submit',function(ev){ev.preventDefault();var n=(a.querySelec
 if(!n){say(a,'Tell me what you saw.',true);a.querySelector('textarea').focus();return}if(m&&!RE.test(m)){say(a,'Please check your email.',true);i.focus();return}b.disabled=true;
 var who=m?{email:m}:{anonymous_id:'ml-'+Date.now().toString(36)+Math.random().toString(36).slice(2,8)};
 fetch(K+'events/?company_id='+encodeURIComponent(a.dataset.site),{method:'POST',headers:H,body:JSON.stringify({data:{type:'event',attributes:{properties:{batch:a.dataset.batch,note:n.slice(0,500),keep_posted:!!m,page:'maisyleigh.com/links'},metric:{data:{type:'metric',attributes:{name:'Batch Wish'}}},profile:{data:{type:'profile',attributes:who}}}}})})
-.then(function(r){if(!r.ok)throw r.status;a.querySelector('textarea').value='';say(a,a.dataset.ok);b.disabled=false})
+.then(function(r){if(!r.ok)throw r.status;a.querySelector('textarea').value='';say(a,a.dataset.ok);b.disabled=false;if(window.mlTap)mlTap('ask','ask')})
 .catch(function(){say(a,a.dataset.err,true);b.disabled=false})})}})();</script></body></html>
