@@ -145,6 +145,8 @@
       "name": "Hey Hae gel nails",
       "offer": "10% off",
       "code": "MAISYLEIGH",
+      "link": "https://heyhae.co/MAISYLEIGH",
+      "_link_source": "her Superfiliate link (also in shopmy.json)",
       "sale": "Black Friday: 30% off until Nov 30",
       "sale_until": "2026-11-30",
       "_sale_source": "Heyhae affiliate emails Nov 19 and Nov 25 2026"
@@ -167,6 +169,8 @@
       "name": "Matchakari matcha",
       "offer": "10% off",
       "code": "MAISY10",
+      "link": "https://glnk.io/jloqy/maisyleigh",
+      "_link_source": "her GRIN link, the same one the Matcha tile uses",
       "sale": "Black Friday: 20% off, taken off at checkout",
       "sale_until": "2026-12-01",
       "_sale_source": "Matcha.com early access email, Nov 25 2026 (no end date given; shown through Cyber Monday)"
@@ -174,7 +178,9 @@
     {
       "name": "Colorful Standard",
       "offer": "10% off",
-      "code": "MAISYLEIGHCS10"
+      "code": "MAISYLEIGHCS10",
+      "link": "https://colorfulstandard.com/?rfsn=7313956.80161f",
+      "_link_source": "her Refersion tracking link, from the payout emails"
     }
   ],
   "names": [

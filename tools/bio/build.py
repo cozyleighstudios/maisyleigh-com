@@ -231,7 +231,7 @@ def offer_of(c):
 
 
 def code_row(c):
-    """A code copies on tap; a sale with no code (Black Friday, Nov 26 2026) opens the shop through Maisy's own link."""
+    """A code copies on tap and, with its brand's link, then opens the shop; a sale with no code (Black Friday, Nov 26 2026) opens the shop through Maisy's own link."""
     offer = offer_of(c)
     if offer == c.get('sale'):  # the sale line turns back into the usual offer in the browser after its day (DATE_JS)
         small = f'<small data-sale-until="{c["sale_until"]}" data-usual="{e(c["offer"])}">{e(offer)}</small>'
@@ -239,6 +239,8 @@ def code_row(c):
         small = f'<small>{e(offer)}</small>'
     text = f'<span><b>{e(c["name"])}</b>{small}</span>'
     gate = f' data-until="{c["until"]}"' if c.get('until') else ''
+    if c.get('code') and c.get('link'):  # one tap copies the code, then opens the shop (Maisy, Dec 18 2026: a code row went nowhere)
+        return f'<a class="code" href="{e(c["link"])}" rel="noopener" data-code="{e(c["code"])}"{gate}>{text}<em>{e(c["code"])}</em></a>'
     if c.get('code'):
         return f'<button class="code" type="button" data-code="{e(c["code"])}"{gate}>{text}<em>{e(c["code"])}</em></button>'
     return f'<a class="code" href="{e(c["link"])}" rel="noopener"{gate}>{text}<em>Shop</em></a>'
@@ -322,9 +324,13 @@ PROFILE = '''<header class="profile"><div class="wrap">
 <a class="shop" href="https://cozyleigh.studio/?utm_source=maisyleigh.com&amp;utm_medium=bio&amp;utm_campaign=profile&amp;utm_content=profile">Shop Cozyleigh</a></div>%STUDIO_NOW%
 </div></header>'''
 FOOT = '''</main><footer class="ft"><div class="wrap"><p>Some links earn me a small commission, at no cost to you.</p><small>&copy; 2026 Maisy Leigh</small></div></footer>%s</body></html>'''
-COPY_JS = '''<script>document.querySelectorAll('button.code[data-code]').forEach(function(b){b.addEventListener('click',function(){var c=b.dataset.code,t=b.querySelector('em');
+# A code row with a link copies first, says Copied, then opens the shop a moment later, so the code is ready to
+# paste at checkout; if copying fails it still opens the shop (the code stays on the pill to read).
+COPY_JS = '''<script>document.querySelectorAll('.code[data-code]').forEach(function(b){b.addEventListener('click',function(ev){var c=b.dataset.code,t=b.querySelector('em'),go=b.href;
+if(go)ev.preventDefault();
 function done(){t.textContent='Copied';setTimeout(function(){t.textContent=c},1600)}
-if(navigator.clipboard){navigator.clipboard.writeText(c).then(done,function(){})}})});</script>'''
+function open(){if(go)setTimeout(function(){location.href=go},650)}
+if(navigator.clipboard){navigator.clipboard.writeText(c).then(function(){done();open()},open)}else{open()}})});</script>'''
 # Counts what people open and tap (Maisy, Nov 26 2026), sent to the studio server through the shop's app proxy.
 # One request per open and per tap; no cookies, no storage, no ids. A failed count never blocks a tap.
 TAP_JS = '''<script>(function(){var U='https://cozyleigh.studio/apps/engagement/bio-tap?';
@@ -343,7 +349,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 document.addEventListener('click',function(ev){try{var el=ev.target.closest('a,button');if(!el)return;var sec=el.closest('section');var sid=sec&&sec.id;
 if(el.matches('.soc a'))return send('social','profile',(el.getAttribute('aria-label')||'').split(',')[0]);
 if(el.matches('.shop'))return send('shop','profile');
-if(el.matches('button.code[data-code]'))return send('code','codes',el.dataset.code);
+if(el.matches('.code[data-code]'))return send('code','codes',el.dataset.code);
 if(el.matches('.yt'))return send('video','watch');
 if(el.matches('.post'))return send('letter','watch');
 if(el.closest('.studio-now'))return send('thing','profile',txt(el,'b'));
@@ -749,7 +755,7 @@ def build_spaces(shop):
     rows = live_codes()
     codes = ''.join(f'<li>{code_row(c)}</li>' for c in rows)
     sales = any(not c.get('code') for c in rows)  # a sale with no code is a link, so the heading says both
-    head = '<h2>Codes &amp; sales</h2><span>Tap to copy or shop</span>' if sales else '<h2>My codes</h2><span>Tap to copy</span>'
+    head = '<h2>Codes &amp; sales</h2><span>Tap to copy and shop</span>' if sales else '<h2>My codes</h2><span>Tap to copy and shop</span>'
     counts, video, letter = read_channels()
     body = ''.join(sections) + ask_section() + f'<section class="sec" id="codes"><div class="wrap"><div class="sec-hd">{head}</div><ul class="codes">{codes}</ul></div></section>'
     body += watch_section(video, letter)
@@ -875,7 +881,7 @@ def main():
     body += band('b-paper tight', 'From YouTube', grid([f'<a class="t" href="{v["slug"]}.html"><img src="{v["cover"]}" alt="Video: {e(v["title"])}" loading="lazy"><b>{e(v["title"])}</b></a>' for v in yts], 'g2'))
     body += band('b-green', 'On my desk, made in our studio', grid(studio))
     body += band('b-peach', 'The rest of my desk', grid(rest) + '<h2 class="sub more-sub">More of my things</h2>' + grid(room_tiles))
-    body += band('b-coral', 'My codes', f'<div class="codes">{codes}</div><p class="note">Tap a code to copy it.</p>')
+    body += band('b-coral', 'My codes', f'<div class="codes">{codes}</div><p class="note">Tap a code to copy it and open the shop.</p>')
     pages['index'] = ('Links', body)
 
     for slug, (title, body) in pages.items():
