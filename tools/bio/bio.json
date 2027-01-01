@@ -82,6 +82,18 @@
   ],
   "studio_now": [
     {
+      "key": "journal-tour",
+      "name": "My 2027 journal tour",
+      "line": "New video · plan 2027 with me, page by page",
+      "link": "https://www.youtube.com/watch?v=zFcmmBdj0vw",
+      "pill": "Watch",
+      "photo": "journal-tour",
+      "alt": "Maisy at her coffee table writing in the 2027 journal on an iPad, beside a week of the journal with stickers on it",
+      "from": "2027-01-01",
+      "until": "2027-01-31",
+      "_about": "Jan 1 2027, Maisy: \"lets also add the youtube video at the top of the maisy links page.\" The journal tour (youtu.be/zFcmmBdj0vw), for January. Photo = the video's thumbnail picture without its words."
+    },
+    {
       "key": "archive-sale",
       "name": "The Archive Sale at Cozyleigh",
       "line": "Up to 20% off · ends Sunday, Nov 30",

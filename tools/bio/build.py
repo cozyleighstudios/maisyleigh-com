@@ -626,7 +626,8 @@ def shop_button(profile):
 def studio_now():
     """One dated studio row under the profile (Maisy, Nov 26 2026): the first bio.json "studio_now" entry live today in
     New York ("from"/"until", YYYY-MM-DD, both days included), in the codes' row style; nothing when none is live.
-    An optional "image" (with "focus" as a CSS object-position and "alt") puts a photo on top, the whole card one link."""
+    An optional "image" (with "focus" as a CSS object-position and "alt") puts a photo on top, the whole card one link.
+    An optional "pill" names the button ("Watch" for a video); it says "Shop" when left out."""
     today = today_ny()
     out, shown = [], False
     for r in CFG.get('studio_now', []):
@@ -653,7 +654,7 @@ def studio_now():
             shown = shown or live
             gate = f' data-show-from="{r.get("from", "0000")}" data-show-until="{r.get("until", "9999")}"' + ('' if live else ' hidden')
             out.append(f'<ul class="codes studio-now{" has-pic" if pic else ""}"{gate}><li><a class="code" href="{e(link)}" rel="noopener">{img}<span><b>{e(r["name"])}</b>'
-                       f'<small>{e(r["line"])}</small></span><em>Shop</em></a></li></ul>')
+                       f'<small>{e(r["line"])}</small></span><em>{e(r.get("pill", "Shop"))}</em></a></li></ul>')
     return ''.join(out)
 
 
